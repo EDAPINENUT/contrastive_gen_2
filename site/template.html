@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{{headline}}: {{subtitle}} | Haitao Lin</title>
+  <meta name="description" lang="en" content="{{description}}">
+  <meta name="author" content="Haitao Lin">
+  <meta property="og:title" content="{{headline}}: {{subtitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{{site}}/materials/teaser.png">
+
+  <link rel="shortcut icon" href="site/ht.jpeg">
+  <link rel="stylesheet" href="site/main.css">
+  <link rel="stylesheet" href="site/blog.css">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <style>
+{{highlighting_css}}
+  </style>
+
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]], tags: "none" },
+      chtml: { scale: 0.98 },
+      options: { skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+
+<body>
+
+<header class="site-header">
+  <div class="wrapper">
+    <nav class="site-nav">
+      <div class="trigger">
+        <a class="page-link" href="https://edapinenut.github.io/"><b>Home</b></a>
+        <a class="page-link" href="https://edapinenut.github.io/#blogs"><b>Blogs</b></a>
+        <a class="page-link" href="#contents"><b>Contents</b></a>
+        <a class="page-link" href="#appendix"><b>Appendix</b></a>
+        <a class="page-link" href="{{repo}}"><b>Code</b></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div id="profile-cover" class="cover shallow-bg img-responsive">
+  <div id="post-card" class="profile-wrapper wrapper-light">
+    <div id="post-heading">
+      <div id="post-title">{{headline}}</div>
+      <div id="post-subtitle">{{subtitle}}</div>
+      <div id="post-meta">Haitao Lin @ <a href="https://hy.tencent.ai">HY</a> &amp; <a href="https://ai4s.lab.westlake.edu.cn">Talent Lab</a>, {{date}}</div>
+    </div>
+  </div>
+</div>
+
+<div class="page-content">
+<div class="wrapper">
+
+{{body}}
+
+<div id="like" class="section like-box">
+  <p class="like-text">If you think this blog is helpful, please 👍 it.</p>
+  <button id="like-btn" class="like-btn" type="button" aria-pressed="false" title="Like this post">
+    <span class="like-icon" aria-hidden="true">👍</span><span id="like-count">&middot;</span>
+  </button>
+</div>
+<script>
+  // Like counter on a free hosted counter (abacus.jasoncameron.dev); each browser counts once.
+  (function () {
+    var api = "https://abacus.jasoncameron.dev", key = "edapinenut-contrast-gen-2/likes", flag = "contrast-gen-2-liked";
+    var btn = document.getElementById("like-btn"), count = document.getElementById("like-count");
+    var show = function (v) { count.textContent = v; };
+    var mark = function () { btn.classList.add("liked"); btn.setAttribute("aria-pressed", "true"); btn.title = "Thanks!"; };
+    if (localStorage.getItem(flag) === "1") mark();
+    fetch(api + "/get/" + key).then(function (r) { return r.json(); })
+      .then(function (d) { show(d.value || 0); }).catch(function () { show(0); });
+    btn.addEventListener("click", function () {
+      if (localStorage.getItem(flag) === "1") return;
+      localStorage.setItem(flag, "1");
+      mark();
+      fetch(api + "/hit/" + key).then(function (r) { return r.json(); })
+        .then(function (d) { show(d.value); }).catch(function () {});
+    });
+  })();
+</script>
+
+</div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrapper">
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li>Personal Email:</li>
+          <li><a href="mailto:">linhaitao[at]westlake.edu.cn</a></li>
+          <li><a href="mailto:">lbirdtao[at]gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-col-2">
+        <a href="https://scholar.google.com/citations?user=o5A23qIAAAAJ&hl=en" class="icon-button github">
+          <i class="ai ai-google-scholar-square icon-github"></i><span></span>
+        </a>
+        <a href="https://github.com/edapinenut" class="icon-button github">
+          <i class="fa fa-github icon-github"></i><span></span>
+        </a>
+      </div>
+      <div class="footer-col footer-col-3">
+        <a href="https://edapinenut.github.io/">&larr; Back to the homepage</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="back-to-top">Top</div>
+<script>
+  (function () {
+    var btn = document.querySelector(".back-to-top");
+    window.addEventListener("scroll", function () { btn.style.display = window.scrollY > 220 ? "block" : "none"; });
+    btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  })();
+</script>
+
+</body>
+</html>

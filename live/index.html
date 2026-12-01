@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contrastive Generation II: live forces of diffusion RL</title>
+  <link rel="shortcut icon" href="../site/ht.jpeg">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] },
+      chtml: { scale: 0.92 },
+      startup: { typeset: false }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  <style>
+    :root { --ink: #222; --muted: #666; --line: #e3e3e3; --accent: #1E4A8F; --bg: #fbfbfa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+           color: var(--ink); background: var(--bg); }
+    header { padding: 18px 28px 6px; }
+    header h1 { margin: 0; font-size: 21px; font-weight: 650; }
+    header p { margin: 6px 0 0; color: var(--muted); max-width: 1180px; }
+    header a { color: var(--accent); }
+    nav { display: flex; gap: 6px; padding: 10px 28px 0; border-bottom: 1px solid var(--line); }
+    nav button { border: 1px solid var(--line); border-bottom: none; background: #f1f1ef; padding: 7px 14px;
+                 border-radius: 7px 7px 0 0; cursor: pointer; font: inherit; color: var(--muted); }
+    nav button.on { background: white; color: var(--ink); font-weight: 600; position: relative; top: 1px; }
+    section { display: none; padding: 16px 28px 30px; }
+    section.on { display: block; }
+    .row { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+    canvas { display: block; border-radius: 8px; }
+    #plane { cursor: crosshair; border: 1px solid var(--line); background: white; }
+    .side { flex: 1 1 430px; min-width: 380px; max-width: 640px; display: flex; flex-direction: column; gap: 12px; }
+    .ctl { display: grid; grid-template-columns: 112px 1fr 58px; gap: 6px 10px; align-items: center; }
+    .ctl label { color: var(--muted); }
+    .ctl output { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); }
+    .seg { display: flex; flex-wrap: wrap; gap: 4px; }
+    .seg button { border: 1px solid var(--line); background: #f6f6f4; border-radius: 6px; padding: 4px 9px; cursor: pointer;
+                  font: inherit; font-size: 13px; }
+    .seg button.on { background: var(--accent); color: white; border-color: var(--accent); }
+    .seg button .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+    .seg button.on .dot { box-shadow: 0 0 0 1.5px white; }
+    .btns { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .btns button { border: 1px solid var(--line); background: white; border-radius: 6px; padding: 5px 12px; cursor: pointer; font: inherit; }
+    .btns button.primary { background: var(--accent); color: white; border-color: var(--accent); }
+    h3 { margin: 0 0 8px; font-size: 14px; }
+    .formula { overflow-x: auto; padding: 2px 0; }
+    .formula .tag { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin-top: 6px; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+    th:first-child, td:first-child { text-align: left; }
+    .check { margin-top: 8px; font-size: 13px; }
+    .check b { color: #1b7f3b; }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); margin-top: 8px; max-width: 800px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .legend svg { flex: none; }
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; max-width: 800px; }
+    .status { font-size: 13px; color: var(--muted); }
+    .status.bad { color: #b3261e; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(3, auto); gap: 14px; justify-content: start; }
+    .panel .cap { font-size: 12.5px; margin: 0 0 4px 2px; }
+    .panel .cap b { font-weight: 600; }
+    select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: white; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Contrastive Generation II: live forces of diffusion RL</h1>
+  <p>The interactive companion of <a href="../index.html">the post</a>. The first tab runs one outer iteration of
+    FlowGRPO, AWM, DiffusionNFT, DiffusionOPSD and ReFL in your browser, with the base model of the post (its network
+    runs here) as the old and the reference policy. Each prediction moves by gradient descent on the method's
+    <b>original loss</b>, as if the network could move every prediction on its own; the anchors and the two forces of
+    the decoupled gradient are drawn on top, and the table checks that they are the same vector. The second tab replays
+    the recorded training runs of the post.</p>
+</header>
+<nav>
+  <button id="tab-btn-forces" class="on">Forces of one iteration (live)</button>
+  <button id="tab-btn-replay">Training replay</button>
+</nav>
+
+<section id="tab-forces" class="on">
+  <div class="row">
+    <div>
+      <canvas id="plane"></canvas>
+      <div class="legend" id="legend"></div>
+      <div class="hint">Click a rollout (a dot) to select or unselect it, drag a selected rollout to move it (not for
+        FlowGRPO, whose rollouts are stored SDE paths), drag the background to pan, scroll to zoom, double-click to
+        reset the view. Rollout dots are blue when their advantage is positive and orange when it is negative. Arrow
+        lengths are rescaled per method; an arrow with a bar across it is longer than drawn.</div>
+    </div>
+    <div class="side">
+      <div class="card">
+        <div class="ctl">
+          <label>method</label><div class="seg" id="seg-method" style="grid-column: span 2"></div>
+          <label>reward</label><div class="seg" id="seg-reward" style="grid-column: span 2"></div>
+          <label>show</label><div class="seg" id="seg-view" style="grid-column: span 2"></div>
+          <label for="in-t">noise level t</label><input id="in-t" type="range" min="0.05" max="0.95" step="0.01" value="0.3"><output id="out-t"></output>
+          <label for="in-n">rollouts</label>
+          <div class="btns"><select id="in-n"><option>64</option><option>128</option><option selected>256</option><option>512</option></select>
+            <button id="btn-resample">new rollouts</button></div><span></span>
+          <label for="in-lam">velocity penalty λ</label><input id="in-lam" type="range" min="0" max="4" step="0.05" value="0"><output id="out-lam"></output>
+          <label for="in-beta" class="p-beta">β</label><input id="in-beta" class="p-beta" type="range" min="0.05" max="2" step="0.05" value="1"><output id="out-beta" class="p-beta"></output>
+          <label for="in-clip" class="p-clip">clip ε</label><input id="in-clip" class="p-clip" type="range" min="0.01" max="1" step="0.01" value="0.2"><output id="out-clip" class="p-clip"></output>
+          <label for="in-kappa" class="p-opsd">trust radius κ</label><input id="in-kappa" class="p-opsd" type="range" min="0.02" max="0.5" step="0.01" value="0.1"><output id="out-kappa" class="p-opsd"></output>
+          <label for="in-M" class="p-opsd">gradient steps M</label><input id="in-M" class="p-opsd" type="range" min="1" max="8" step="1" value="2"><output id="out-M" class="p-opsd"></output>
+          <label class="p-opsd">keep |∇R|</label>
+          <div class="p-opsd" style="grid-column: span 2; font-size: 13px">
+            <label><input id="in-opsdRaw" type="checkbox"> raw gradient steps</label> &nbsp;
+            <label><input id="in-opsdConst" type="checkbox"> fixed normalizer γ = ηκ</label>
+          </div>
+          <label for="in-lamR" class="p-refl">λ<sub>R</sub></label><input id="in-lamR" class="p-refl" type="range" min="0.1" max="4" step="0.1" value="1"><output id="out-lamR" class="p-refl"></output>
+        </div>
+      </div>
+      <div class="card">
+        <div class="btns">
+          <button id="btn-play" class="primary">▶ run the inner loop</button>
+          <button id="btn-step">one step</button>
+          <button id="btn-reset">reset</button>
+          <span class="status" id="status"></span>
+        </div>
+        <div class="ctl" style="margin-top:8px">
+          <label for="in-step">step length</label><input id="in-step" type="range" min="0.0005" max="0.02" step="0.0005" value="0.004"><output id="out-step"></output>
+          <label for="in-sub">steps per frame</label><input id="in-sub" type="range" min="1" max="20" step="1" value="2"><output id="out-sub"></output>
+          <label for="in-arrow">arrow length</label><input id="in-arrow" type="range" min="0.2" max="4" step="0.1" value="1"><output id="out-arrow"></output>
+        </div>
+      </div>
+      <div class="card">
+        <h3 id="m-title"></h3>
+        <div class="formula"><div class="tag">original loss (drives the motion)</div><div id="m-orig"></div></div>
+        <div class="formula"><div class="tag">decoupled gradient (drawn as forces)</div><div id="m-dec"></div></div>
+        <div class="formula" id="m-pen-wrap"><div class="tag">velocity penalty</div><div id="m-pen"></div></div>
+        <div class="note" id="m-note"></div>
+      </div>
+      <div class="card">
+        <h3>Selected rollouts</h3>
+        <div style="overflow-x: auto"><table id="tbl"></table></div>
+        <div class="check" id="check"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tab-replay">
+  <div class="card" style="max-width: 1060px; margin-bottom: 14px">
+    <div class="btns">
+      <select id="rp-group"></select>
+      <button id="rp-play" class="primary">▶ play</button>
+      <input id="rp-frame" type="range" min="0" max="30" step="1" value="0" style="width: 340px">
+      <span class="status" id="rp-iter"></span>
+      <label class="status" for="rp-speed" style="margin-left: 10px">speed</label>
+      <input id="rp-speed" type="range" min="1" max="20" step="1" value="6" style="width: 110px">
+      <label class="status" for="rp-metric" style="margin-left: 10px">curve</label>
+      <select id="rp-metric">
+        <option value="reward">mean reward</option><option value="p_high">mass on the high-reward moon</option>
+        <option value="kl_ref">KL(model ‖ base)</option><option value="off">off-manifold fraction</option>
+      </select>
+    </div>
+    <div class="hint">16-step samples of each method (seed 0) over the 300 outer iterations of Section 5, on the reward
+      field; the curves are means over three seeds. No velocity penalty.</div>
+  </div>
+  <div class="grid" id="rp-grid"></div>
+</section>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
