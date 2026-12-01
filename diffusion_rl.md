@@ -1,4 +1,4 @@
-# Contrastive Generation II: Reinforcement Learning for Diffusion Models as Signed Pull and Push
+# Contrastive Generation II: Decoupling Diffusion Reinforcement Learning as Signed Pull and Push
 
 ![RL fine-tuning in one dimension (a 40-second video without sound). The data have two Gaussian peaks, and the upper one has the higher Reward. (1) The base model's ODE carries the noise (left) to the two peaks along transport curves, drawn against the noise level t. (2) Each rollout is scored against its group, blue if its Reward is above the mean and orange if below. (3) From a point x_t on a curve, the tangent ends at the clean prediction (circle), which each rollout pulls toward its endpoint or pushes away from it; this step is slowed down. (4) Averaged over the rollouts that pass through x_t, this gives the mean force on the curve at that point, global at high noise and local near the data. (5) Training, idealized as moving along the tilted targets p* ∝ p exp(Reward / τ) with τ decreasing, bends the curves toward the high peak and raises the generator's mass on it from 50% to 94%.](materials/intro.mp4)
 

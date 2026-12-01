@@ -2155,7 +2155,7 @@ def anim_intro(name="intro", fps=24, n_curves=40):
     fig.canvas.draw()
     x_end = roman.get_window_extent().transformed(fig.transFigure.inverted()).x1
     fig.add_artist(plt.Line2D([x_end + 0.014] * 2, [0.928, 0.962], transform=fig.transFigure, c=WB["edge"], lw=1.2))
-    fig.text(x_end + 0.026, 0.945, "Reinforcement learning for diffusion models as signed pull and push",
+    fig.text(x_end + 0.026, 0.945, "Decoupling diffusion reinforcement learning as signed pull and push",
              fontsize=15, va="center", color="#3C4A5C")
     labels = ["① Base model", "② Score the rollouts", "③ Pull and push", "④ Mean force", "⑤ Training"]
     tabs, x = [], 0.038

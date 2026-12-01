@@ -1,6 +1,6 @@
 # Contrastive Generation II
 
-Blog post: **Contrastive Generation II: Reinforcement Learning for Diffusion Models as Signed Pull and Push**, the
+Blog post: **Contrastive Generation II: Decoupling Diffusion Reinforcement Learning as Signed Pull and Push**, the
 sequel of [Contrastive Generation I](https://edapinenut.github.io/contrast_gen/).
 
 - `diffusion_rl.md`: the post.
