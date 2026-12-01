@@ -12,8 +12,8 @@ from pathlib import Path
 import pypandoc
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "https://github.com/EDAPINENUT/contrastive_generation_2"
-SITE = "https://edapinenut.github.io/contrastive_generation_2"
+REPO = "https://github.com/EDAPINENUT/contrastive_gen_2"
+SITE = "https://edapinenut.github.io/contrastive_gen_2"
 DATE = "Nov. 2026"
 HEADLINE = "Contrastive Generation II"
 DESCRIPTION = ("FlowGRPO, AWM, DiffusionNFT, DiffusionOPSD and ReFL in x-space: a self-regression plus a reward "
