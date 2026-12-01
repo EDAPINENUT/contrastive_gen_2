@@ -23,7 +23,7 @@ $$
 
 Two facts make this map useful.
 
-- **Velocities become points.** For two velocities at the same state, $\|v_a-v_b\|^2=\|X[x_t,v_a,r]-X[x_t,v_b,r]\|^2/(t-r)^2$. Any squared velocity error is therefore a scaled squared distance between two points at level $r$, usually the clean level $r=0$.
+- **Velocities become x-space points.** For two velocities at the same state, $\|v_a-v_b\|^2=\|X[x_t,v_a,r]-X[x_t,v_b,r]\|^2/(t-r)^2$. Any squared velocity error is therefore a scaled squared distance between two points at level $r$, usually the clean level $r=0$.
 - **Clean-level points are posterior means.** If $v$ is the marginal velocity of some distribution, $X[x_t,v,0]=\mathbb E[x_0\mid x_t]$ under that distribution (Appendix A). If $v$ is the conditional velocity $v_{\text{cond}}=\epsilon-x_0$ of one pair, $X[x_t,v_{\text{cond}},0]=x_0$ is the clean point of that pair.
 
 In these terms, the first post wrote every distillation method as the *pull-push gradient*
