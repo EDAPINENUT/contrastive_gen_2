@@ -243,7 +243,8 @@ h1.section-heading {
 }
 
 /* TLDR box at the top of a section */
-.section-content div.tldr {
+.section-content div.tldr,
+.section-content div.note {
   margin: 18px 0 22px;
   padding: 12px 16px;
   background: #f4f4f4;
@@ -252,11 +253,13 @@ h1.section-heading {
   font-size: 0.95em;
 }
 
-.section-content div.tldr p {
+.section-content div.tldr p,
+.section-content div.note p {
   margin: 6px 0;
 }
 
-.section-content div.tldr p:first-child {
+.section-content div.tldr p:first-child,
+.section-content div.note p:first-child {
   margin-top: 0;
 }
 

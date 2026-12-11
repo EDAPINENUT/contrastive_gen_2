@@ -1,5 +1,9 @@
 # Contrastive Generation II: Decoupling Diffusion Reinforcement Learning as Signed Pull and Push
 
+::: note
+This post is an expanded version of [FewStepRL](https://edapinenut.github.io/fewsteprl.page/) and of Examples 1 to 4 (AWM and DiffusionNFT in $x$-space, and the decoupling of their losses) and 8 and 9 (Few-step DiffusionOPSD, and ReFL as Few-step DiffusionOPSD) in its [paper](https://arxiv.org/abs/2611.08240). It compares the methods intuitively with toy experiments. For a more rigorous analysis, see the paper. If you find this post helpful, please 👍 it at the end of the page, or [cite the paper](#citation).
+:::
+
 ![RL fine-tuning in one dimension (a 40-second video without sound). The data have two Gaussian peaks, and the upper one has the higher Reward. (1) The base model's ODE carries the noise (left) to the two peaks along transport curves, drawn against the noise level t. (2) Each rollout is scored against its group, blue if its Reward is above the mean and orange if below. (3) From a point x_t on a curve, the tangent ends at the clean prediction (circle), which each rollout pulls toward its endpoint or pushes away from it; this step is slowed down. (4) Averaged over the rollouts that pass through x_t, this gives the mean force on the curve at that point, global at high noise and local near the data. (5) Training, idealized as moving along the tilted targets p* ∝ p exp(Reward / τ) with τ decreasing, bends the curves toward the high peak and raises the generator's mass on it from 50% to 94%.](materials/intro.mp4)
 
 The [first post](https://edapinenut.github.io/contrast_gen/) took few-step generators apart from a contrastive point of view, and found that three ways of training them use the same update. Each update moves a point produced by the generator toward a *positive* point, which carries information about the data, and away from a *negative* point, which describes the generator itself. This post takes the same contrastive view of one other family only, the reinforcement learning (RL) methods for ordinary diffusion and flow models. No few-step model is involved.
@@ -1050,3 +1054,19 @@ All experiments of this post can be rerun from [`demo/`](demo/). The notebook [`
 A single run can also be started from the command line, for example `python demo/rl.py train --method nft --seed 0 --group main_k16`, after training the base model with `python demo/rl.py base`. One outer iteration (rollout, advantage, noise level and noise, anchors, weights, loss, refresh of the old policy) is spelled out in `RLTrainer.step`, and every method overrides only the hooks in which it differs.
 
 The interactive page lives in `live/`: `index.html` and `app.js` are the interface, `core.js` holds the five original losses and their decoupled forms in JavaScript, and `data.js` (the base network, rollouts and recorded runs) is written by `export_live` in `rl.py`. `node live/test_core.mjs` checks `core.js` against PyTorch.
+
+---
+
+## Citation
+
+This post expands Examples 1 to 4, 8 and 9 of the [FewStepRL paper](https://arxiv.org/abs/2611.08240). If you find it helpful, please cite
+
+```bibtex
+@article{lin2026fewsteprl,
+  title   = {FewStepRL: Fine-tuning Few-step Diffusion Models with Reinforcement Learning},
+  author  = {Lin, Haitao and Ren, Minsi and Li, Yang and Ge, Xingtong and
+             Hu, Zheyuan and Hu, Peiyan and Wu, Tailin},
+  journal = {arXiv preprint arXiv:2611.08240},
+  year    = {2026}
+}
+```

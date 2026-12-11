@@ -20,7 +20,7 @@ DESCRIPTION = ("FlowGRPO, AWM, DiffusionNFT, DiffusionOPSD and ReFL in x-space: 
                "augmentation whose direction is set by a signed scalar or by the reward gradient.")
 ICONS = [("recap", "fa-undo"), ("signed", "fa-exchange"), ("five", "fa-cubes"), ("design", "fa-sliders"),
          ("toy", "fa-flask"), ("conclusion", "fa-flag-checkered"), ("appendix", "fa-paperclip"),
-         ("code", "fa-code")]
+         ("code", "fa-code"), ("citation", "fa-quote-right")]
 
 
 def github_link(path):
